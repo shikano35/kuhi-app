@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import Image from 'next/image';
 import { isRemoteImage } from '@/lib/image';
+import { stripHtmlTags } from '@/lib/html';
 import Link from 'next/link';
 import type { JapanSearchItem } from '@/lib/japansearch-types';
 
@@ -154,7 +155,7 @@ export function JapanSearchCard({
 
                 {description && description !== title && (
                   <p className="text-xs text-muted-foreground line-clamp-2">
-                    {description.replace(/<[^>]*>/g, '')}
+                    {stripHtmlTags(description)}
                   </p>
                 )}
 
