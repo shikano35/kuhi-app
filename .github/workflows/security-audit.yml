@@ -24,8 +24,28 @@ env:
   FAIL_LEVEL: high
 
 jobs:
+  # PR では「その PR が持ち込む脆弱性」だけを判定する。
+  # 既存の脆弱性で全 PR が止まらないようにするため（修正を含む PR まで止めてしまう）。
+  dependency-review:
+    name: Dependency review
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Review dependency changes
+        uses: actions/dependency-review-action@v5
+        with:
+          fail-on-severity: high
+          show-patched-versions: true
+
+  # リポジトリ全体の脆弱性は定期実行で検出し、auto-remediate で修正 PR を作る。
   audit:
     name: Dependency audit
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
