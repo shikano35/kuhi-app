@@ -1,4 +1,4 @@
-import { getMonuments, getAllMonumentsFromInscriptions } from '@/lib/kuhi-api';
+import { getMonuments } from '@/lib/kuhi-api';
 import { RegionalHaikuClientComponent } from './RegionalHaikuClientComponent';
 import { MonumentWithRelations } from '@/types/definitions/api';
 
@@ -17,64 +17,31 @@ const REGIONS = [
 
 export async function RegionalHaikuServerComponent() {
   try {
-    let canUseMonuments = false;
-    try {
-      await getMonuments({ limit: 1 });
-      canUseMonuments = true;
-    } catch {
-      return [];
-    }
+    await getMonuments({ limit: 1 });
+  } catch {
+    return [];
+  }
 
+  try {
     const regionMonumentsMap: Record<string, MonumentWithRelations[]> = {};
 
-    if (canUseMonuments) {
-      for (const region of REGIONS) {
-        try {
-          const monuments = await getMonuments({
-            region,
-            limit: 6,
-          });
-          regionMonumentsMap[region] = monuments;
-          await new Promise((resolve) => setTimeout(resolve, 100));
-        } catch {
-          regionMonumentsMap[region] = [];
-        }
-      }
-    } else {
+    for (const region of REGIONS) {
       try {
-        const allMonuments = await getAllMonumentsFromInscriptions();
-
-        // 地域別にフィルタリング
-        for (const region of REGIONS) {
-          const regionMonuments = allMonuments
-            .filter((monument) => {
-              if (monument.locations && monument.locations.length > 0) {
-                return monument.locations.some(
-                  (location) => location.region === region
-                );
-              }
-              return false;
-            })
-            .slice(0, 6);
-
-          regionMonumentsMap[region] = regionMonuments;
-        }
+        const monuments = await getMonuments({
+          region,
+          limit: 6,
+        });
+        regionMonumentsMap[region] = monuments;
+        await new Promise((resolve) => setTimeout(resolve, 100));
       } catch {
-        for (const region of REGIONS) {
-          regionMonumentsMap[region] = [];
-        }
+        regionMonumentsMap[region] = [];
       }
     }
 
     // 初期表示用の全体データ
     let initialMonuments: MonumentWithRelations[] = [];
     try {
-      if (canUseMonuments) {
-        initialMonuments = await getMonuments({ limit: 6 });
-      } else {
-        const allRegionMonuments = Object.values(regionMonumentsMap).flat();
-        initialMonuments = allRegionMonuments.slice(0, 6);
-      }
+      initialMonuments = await getMonuments({ limit: 6 });
     } catch {
       const firstRegionWithData = Object.values(regionMonumentsMap).find(
         (monuments) => monuments.length > 0

@@ -1,3 +1,5 @@
+import { stripHtmlTags } from '@/lib/html';
+
 export interface JapanSearchItem {
   id: string;
   common: {
@@ -161,7 +163,7 @@ function extractDescription(item: Record<string, unknown>): string | undefined {
   if (item.common && typeof item.common === 'object') {
     const common = item.common as Record<string, unknown>;
     if (common.description && typeof common.description === 'string') {
-      return common.description.replace(/<[^>]*>/g, '').trim();
+      return stripHtmlTags(common.description).trim();
     }
   }
 
@@ -181,7 +183,7 @@ function extractDescription(item: Record<string, unknown>): string | undefined {
       current.length > prev.length ? current : prev
     );
 
-    return bestDesc.replace(/<[^>]*>/g, '').trim();
+    return stripHtmlTags(bestDesc).trim();
   }
 
   return undefined;

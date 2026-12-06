@@ -9,8 +9,6 @@ export async function GET(request: NextRequest) {
     const queryString = searchParams.toString();
     const targetUrl = `${KUHI_API_BASE_URL}/monuments${queryString ? `?${queryString}` : ''}`;
 
-    console.log(`Fetching monuments from: ${targetUrl}`);
-
     const response = await simpleFetch(targetUrl, {
       headers: {
         'Content-Type': 'application/json',
@@ -22,7 +20,7 @@ export async function GET(request: NextRequest) {
     if (!response.ok) {
       const errorText = await response.text().catch(() => 'Unknown error');
       console.error(
-        `API request failed - Status: ${response.status}, URL: ${targetUrl}, Response: ${errorText}`
+        `Monument API request failed - Status: ${response.status}, Response: ${errorText}`
       );
       const errorResponse = createErrorResponse(
         errorText,

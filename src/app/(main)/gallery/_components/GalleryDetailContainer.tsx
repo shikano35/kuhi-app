@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { isRemoteImage } from '@/lib/image';
+import { stripHtmlTags } from '@/lib/html';
 import {
   ExternalLink,
   Calendar,
@@ -318,8 +319,7 @@ export function GalleryDetailContainer({
                 </CardHeader>
                 <CardContent>
                   <div className="text-sm text-muted-foreground leading-relaxed prose prose-sm max-w-none">
-                    {description
-                      .replace(/<[^>]*>/g, '')
+                    {stripHtmlTags(description)
                       .split('\n')
                       .map((line, index, array) => (
                         <span key={index}>
