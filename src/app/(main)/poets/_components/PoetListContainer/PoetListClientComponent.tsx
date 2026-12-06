@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Poet } from '@/types/definitions/haiku';
@@ -74,6 +75,7 @@ export function PoetListClientComponent({
                             fill
                             sizes="96px"
                             src={poet.image_url}
+                            unoptimized={isRemoteImage(poet.image_url)}
                           />
                         </div>
                       ) : (

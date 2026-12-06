@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import {
   ExternalLink,
   Calendar,
@@ -237,6 +238,7 @@ export function GalleryDetailContainer({
                       priority
                       sizes="(max-width: 1024px) 100vw, 40vw"
                       src={imageUrl}
+                      unoptimized={isRemoteImage(imageUrl)}
                     />
                   </div>
                 ) : (

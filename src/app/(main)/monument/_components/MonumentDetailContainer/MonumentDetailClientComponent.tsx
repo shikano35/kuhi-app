@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import {
   MapPin,
   User,
@@ -43,6 +44,7 @@ export function MonumentDetailClientComponent({
                   priority
                   sizes="(max-width: 768px) 100vw, 33vw"
                   src={monument.photo_url || '/images/placeholder-monument.jpg'}
+                  unoptimized={isRemoteImage(monument.photo_url)}
                 />
               ) : (
                 <div className="flex items-center justify-center h-full">
@@ -143,6 +145,7 @@ export function MonumentDetailClientComponent({
                         fill
                         sizes="96px"
                         src={poet.image_url}
+                        unoptimized={isRemoteImage(poet.image_url)}
                       />
                     </div>
                   ) : (

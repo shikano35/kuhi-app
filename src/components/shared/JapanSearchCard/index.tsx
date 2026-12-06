@@ -9,6 +9,7 @@ import {
   Building2,
 } from 'lucide-react';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import Link from 'next/link';
 import type { JapanSearchItem } from '@/lib/japansearch-types';
 
@@ -87,6 +88,7 @@ export function JapanSearchCard({
                 className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-200"
                 height={200}
                 src={imageUrl}
+                unoptimized={isRemoteImage(imageUrl)}
                 width={300}
               />
             </div>

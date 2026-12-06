@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import { User } from 'lucide-react';
 
 type PoetCardPoet = {
@@ -27,6 +28,7 @@ export function PoetCard({ poet }: PoetCardProps) {
               className="object-cover"
               fill
               src={poet.image_url}
+              unoptimized={isRemoteImage(poet.image_url)}
             />
           ) : (
             <div className="h-full w-full bg-muted flex items-center justify-center">

@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import { ExternalLink } from 'lucide-react';
 import { Poet } from '@/types/definitions/api';
 
@@ -20,6 +21,7 @@ export function PoetProfile({ poet }: PoetProfileProps) {
                 priority
                 sizes="192px"
                 src={poet.image_url}
+                unoptimized={isRemoteImage(poet.image_url)}
               />
             </div>
           )}
