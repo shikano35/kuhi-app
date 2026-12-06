@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import Link from 'next/link';
 import { MonumentWithRelations } from '@/types/definitions/api';
 import { MapPinIcon, UserIcon } from 'lucide-react';
@@ -30,6 +31,7 @@ export function HaikuCard({ monument }: HaikuCardProps) {
               fill
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
               src={photo_url}
+              unoptimized={isRemoteImage(photo_url)}
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">

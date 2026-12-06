@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/cn';
 
@@ -30,6 +31,7 @@ export function SkeletonImage({
         onError={() => setIsLoaded(true)}
         onLoad={() => setIsLoaded(true)}
         src={src}
+        unoptimized={isRemoteImage(src)}
       />
     </div>
   );

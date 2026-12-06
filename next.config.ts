@@ -40,6 +40,11 @@ const nextConfig: NextConfig = {
     },
   }),
   images: {
+    // Vercel Hobby の画像変換上限（月5,000）対策。外部画像は unoptimized（src/lib/image.ts）。
+    // 幅は既定値の部分集合にして、キャッシュ済みの変換結果を使い続ける。
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
     remotePatterns: [
       {
         protocol: 'https',

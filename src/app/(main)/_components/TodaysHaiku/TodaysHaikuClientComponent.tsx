@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import { hinaMinchoHaiku } from '@/lib/fonts-haiku';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { cn } from '@/lib/cn';
@@ -33,6 +34,7 @@ export function TodaysHaikuClientComponent({
               className="object-cover"
               fill
               src={imageUrl}
+              unoptimized={isRemoteImage(imageUrl)}
             />
             <div className="absolute inset-0 bg-black/70" />
           </>

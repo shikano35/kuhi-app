@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { isRemoteImage } from '@/lib/image';
 import Link from 'next/link';
 import { HaikuMonument } from '@/types/definitions/haiku';
 import {
@@ -62,6 +63,7 @@ export function HaikuInfoPanel({ monument, onClose }: HaikuInfoPanelProps) {
                 className="object-cover"
                 fill
                 src={photo_url}
+                unoptimized={isRemoteImage(photo_url)}
               />
             ) : (
               <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
