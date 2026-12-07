@@ -28,7 +28,10 @@ export const contactFormSchema = z.object({
     z.string().email('有効なメールアドレスを入力してください')
   ),
   contactType: z.enum(['copyright', 'error', 'suggestion', 'other'], {
-    required_error: 'お問い合わせ種別を選択してください',
+    error: (issue) =>
+      issue.input === undefined
+        ? 'お問い合わせ種別を選択してください'
+        : undefined,
   }),
   targetUrl: optionalTrimmedString(
     z.string().url('有効なURLを入力してください')
