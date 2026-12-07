@@ -136,6 +136,18 @@ describe('contact-schema', () => {
   });
 
   describe('contactFormSchema - 異常系', () => {
+    test('お問い合わせ種別が未入力のとき専用のメッセージを返すこと', () => {
+      const result = contactFormSchema.safeParse({
+        message: 'これはテストメッセージです。',
+        turnstileToken: 'valid-token',
+      });
+      expect(result.success).toBe(false);
+      expect(
+        result.error?.issues.find((issue) => issue.path[0] === 'contactType')
+          ?.message
+      ).toBe('お問い合わせ種別を選択してください');
+    });
+
     test('メッセージが短すぎる場合はエラー', () => {
       const invalidData = {
         contactType: 'other',
